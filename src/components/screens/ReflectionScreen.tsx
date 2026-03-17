@@ -25,32 +25,29 @@ export default function ReflectionScreen() {
       <BackBtn onClick={back} />
 
       <div className="mb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-widest mb-2" style={{ color: "#22c55e" }}>
-          📖 Nhìn lại
+        <p className="text-[11px] font-semibold uppercase tracking-widest mb-2">
+          Nhìn lại
         </p>
-        <h2 className="text-[19px] font-bold text-[var(--t1)] leading-snug">Phản tư tình huống</h2>
-        <p className="text-[13px] text-[var(--t2)] mt-1.5 leading-relaxed">
+        <h2 className="text-[19px] font-bold leading-snug">
+          Phản tư tình huống
+        </h2>
+        <p className="text-[13px] mt-1.5 leading-relaxed">
           Ghi lại sẽ giúp bạn hiểu bản thân và ngăn ngừa lặp lại.
         </p>
       </div>
 
       {QUESTIONS.map((q) => (
-        <div key={q.key} className="mb-4">
-          <label className="text-[14px] font-semibold text-[var(--t1)] block mb-2">{q.q}</label>
-          <textarea
-            placeholder={q.ph}
-            rows={2}
-            value={reflDraft[q.key]}
-            onChange={(e) => updateReflDraft(q.key, e.target.value)}
-            className="min-h-[58px]"
-          />
-        </div>
-      ))}
+  <div key={q.key} className="mb-4">
+    <textarea
+  placeholder={q.ph}
+  rows={2}
+  value={(reflDraft as Record<string, string>)?.[q.key] ?? ""}
+  onChange={(e) => updateReflDraft(q.key as keyof typeof reflDraft, e.target.value)}
+  className="min-h-[58px]"
+/>
+  </div>
+))}
 
-      <PrimaryBtn onClick={handleSave} className="mt-2 mb-2.5">
-        💾 Lưu vào nhật ký
-      </PrimaryBtn>
-      <SecondaryBtn onClick={() => navigate("home")}>Bỏ qua lần này</SecondaryBtn>
-    </Screen>
+</Screen>
   );
 }
