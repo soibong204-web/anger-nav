@@ -2,7 +2,7 @@
 import { useStore } from "@/lib/store";
 import { Screen, BackBtn, PrimaryBtn, SecondaryBtn } from "@/components/ui";
 
-const QUESTIONS: { key: keyof ReturnType<typeof useStore>["reflDraft"]; q: string; ph: string }[] = [
+const QUESTIONS: { key: string; q: string; ph: string }[] = [
   { key: "event", q: "Điều gì đã thực sự xảy ra?", ph: "Mô tả sự kiện khách quan, không đánh giá..." },
   { key: "thought", q: "Tôi đã nghĩ gì lúc đó?", ph: "Suy nghĩ tự động của tôi là gì?..." },
   { key: "feeling", q: "Tôi đã cảm thấy gì?", ph: "Gọi tên cảm xúc cụ thể: giận, tủi, xấu hổ..." },
