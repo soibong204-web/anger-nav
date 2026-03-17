@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0d14;
+  --s1: #12151f;
+  --s2: #181c2a;
+  --s3: #1e2235;
+  --br: #252a3f;
+  --t1: #e8ecf4;
+  --t2: #8892aa;
+  --t3: #4a5270;
+  --acc: #d97558;
+  --acc2: #f0a07a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--t1);
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+/* Thin scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--br); border-radius: 4px; }
+
+/* Textarea / input base */
+textarea,
+input[type="text"] {
+  background: var(--s2);
+  border: 1px solid var(--br);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--t1);
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  resize: none;
+  transition: border-color 0.2s;
+  line-height: 1.6;
+}
+textarea:focus,
+input[type="text"]:focus {
+  border-color: var(--acc);
+}
