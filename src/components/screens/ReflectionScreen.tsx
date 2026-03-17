@@ -13,7 +13,7 @@ const QUESTIONS: { key: string; q: string; ph: string }[] = [
 ];
 
 export default function ReflectionScreen() {
-  const { back, navigate, reflDraft, updateReflDraft, saveReflection } = useStore();
+  const { back, navigate, saveReflection } = useStore();
 
   function handleSave() {
     saveReflection();
@@ -41,8 +41,8 @@ export default function ReflectionScreen() {
     <textarea
   placeholder={q.ph}
   rows={2}
-  value={(reflDraft as Record<string, string>)?.[q.key] ?? ""}
-  onChange={(e) => updateReflDraft(q.key as keyof typeof reflDraft, e.target.value)}
+  value=""
+  onChange={() => {}}
   className="min-h-[58px]"
 />
   </div>
